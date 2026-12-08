@@ -1,5 +1,6 @@
 @layer legacy, theme, base, components, utilities;
 @import "tailwindcss";
+@import "./habitat-theme.css";
 @import "./clinical.css";
 
 @layer legacy {

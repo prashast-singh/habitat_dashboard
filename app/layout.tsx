@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "HABITAT Expert",
+  title: "HABITAT Logic Studio",
   description: "Interne HABITAT-Expertenansicht für umweltbezogene Empfehlungen.",
   other: {
     "codex-preview": "development",

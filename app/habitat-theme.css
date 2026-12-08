@@ -1,0 +1,74 @@
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-brand: var(--habitat-brand);
+  --color-brand-hover: var(--habitat-brand-hover);
+  --color-brand-soft: var(--habitat-brand-soft);
+  --color-brand-muted: var(--habitat-brand-muted);
+  --color-brand-strong: var(--habitat-brand-strong);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted-background);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--background);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+}
+
+@layer base {
+  :root {
+    /* Inter and #636BCF are verified in the HABITAT Figma system. */
+    --habitat-brand: #636bcf;
+    --habitat-brand-hover: #5159b5;
+    --habitat-brand-soft: #eeeef9;
+    --habitat-brand-muted: #dedef2;
+    --habitat-brand-strong: #454c9e;
+    --habitat-ink: #1f2a37;
+    --habitat-muted: #666;
+    --habitat-line: #dedee7;
+    --habitat-surface: #fff;
+    --habitat-canvas: #f7f7fa;
+    --habitat-radius: 16px;
+    --habitat-pill: 999px;
+    --background: var(--habitat-surface);
+    --foreground: var(--habitat-ink);
+    --primary: var(--habitat-brand);
+    --primary-foreground: #fff;
+    --secondary: var(--habitat-brand-soft);
+    --secondary-foreground: var(--habitat-brand-strong);
+    --muted-background: var(--habitat-canvas);
+    --muted-foreground: var(--habitat-muted);
+    --accent: var(--habitat-brand-soft);
+    --accent-foreground: var(--habitat-brand-strong);
+    --destructive: #be123c;
+    --border: var(--habitat-line);
+    --input: var(--habitat-line);
+    --ring: var(--habitat-brand);
+    --ink: var(--habitat-ink);
+    --muted: var(--habitat-muted);
+    --line: var(--habitat-line);
+    --main: var(--habitat-canvas);
+    --side: var(--habitat-surface);
+    /* Compatibility for the older dashboard selectors. */
+    --teal: var(--habitat-brand);
+    --pale: var(--habitat-brand-soft);
+  }
+}

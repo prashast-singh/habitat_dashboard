@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Activity, ArrowRight, Archive, CheckCircle2, Download, FilePenLine, FlaskConical, HeartPulse, Info, LogOut, Plus, RefreshCw, ShieldCheck, Upload } from "lucide-react";
+import { Activity, ArrowRight, Archive, CheckCircle2, Download, FilePenLine, FlaskConical, Info, LogOut, Plus, RefreshCw, ShieldCheck, Upload } from "lucide-react";
 import Image from "next/image";
 import RuleEditor, { type RuleDefinition } from "@/components/RuleEditor";
 import { API_BASE_URL, ApiError, api, splitRuleDraft, environmentFields, type User, type LoginResponse, type SavedRule, type RuleCatalog, type RuleVersion, type RuleImportResponse, type RulePayload, type EvaluationRequest, type EvaluationResponse, type EnvironmentResponse } from "@/lib/api";
@@ -88,7 +88,7 @@ function AuthenticatedDashboard() {
   }
   if (!session) return <main className="api-login">
     <section className="api-login-story">
-      <div className="api-brand"><span className="api-brand-mark"><HeartPulse size={26} aria-hidden="true" /></span><span>HABITAT<small>EXPERT WORKSPACE</small></span></div>
+      <div className="api-brand"><span className="api-brand-mark"><Image src="/assets/habitat-umbrella.svg" alt="" width={58} height={40} unoptimized /></span><span>HABITAT<small>LOGIC STUDIO</small></span></div>
       <div className="api-login-intro"><p className="eyebrow">{t("UMWELT TRIFFT GESUNDHEIT", "ENVIRONMENT MEETS HEALTH")}</p><h2>{t("Klare Regeln.\nGezielte Warnungen.", "Clear rules.\nPersonalized warnings.")}</h2><p>{t("Ein gemeinsamer Arbeitsbereich für medizinische Regeln, Umweltdaten und nachvollziehbare Entscheidungen.", "A dedicated workspace for medical rules, environmental data, and traceable decisions.")}</p>
         <div className="api-login-features"><span><FilePenLine size={20} aria-hidden="true" />{t("Regeln strukturiert gestalten", "Design structured rules")}</span><span><FlaskConical size={20} aria-hidden="true" />{t("Szenarien vorab simulieren", "Simulate before publishing")}</span><span><ShieldCheck size={20} aria-hidden="true" />{t("Jede Version nachvollziehen", "Trace every version")}</span></div>
       </div><p className="api-login-footnote">{t("Für medizinische Fachteams entwickelt", "Built for medical teams")}</p>
@@ -198,14 +198,14 @@ function Dashboard({ user, request, logout }: { user: User; request: Request; lo
   const existingSources = Array.from(new Map(rules.flatMap((rule) => rule.sources).map((item) => [item.id, item])).values());
   return <main className="api-dashboard">
     <aside className="api-sidebar">
-      <div className="api-workspace-brand"><div className="api-brand"><span className="api-brand-mark"><HeartPulse size={25} aria-hidden="true" /></span><span>HABITAT<small>EXPERT WORKSPACE</small></span></div></div>
+      <div className="api-workspace-brand"><div className="api-brand"><span className="api-brand-mark"><Image src="/assets/habitat-umbrella.svg" alt="" width={58} height={40} unoptimized /></span><span>HABITAT<small>LOGIC STUDIO</small></span></div></div>
       <p className="api-nav-caption">{t("ARBEITSBEREICH", "WORKSPACE")}</p>
       <nav aria-label={t("Hauptnavigation", "Main navigation")}><button className={tab === "rules" ? "selected" : ""} aria-current={tab === "rules" ? "page" : undefined} onClick={() => setTab("rules")}><Activity size={19} aria-hidden="true" />{t("Regelverwaltung", "Rule management")}</button><button className={tab === "simulation" ? "selected" : ""} aria-current={tab === "simulation" ? "page" : undefined} onClick={() => setTab("simulation")}><FlaskConical size={19} aria-hidden="true" />{t("Simulation", "Simulation")}</button></nav>
       <div className="api-sidebar-note"><ShieldCheck size={21} aria-hidden="true" /><b>{t("Kontrolliert veröffentlichen", "Publish with confidence")}</b><p>{t("Entwürfe zuerst prüfen. Nur veröffentlichte Regeln werden für Patienten ausgewertet.", "Test drafts first. Only published rules are evaluated for patients.")}</p></div>
       <div className="api-sidebar-bottom"><InstitutionLogos /><LanguageSwitcher />
       <div className="api-profile"><span className="api-avatar" aria-hidden="true">{user.email.slice(0, 2).toUpperCase()}</span><div><b>{user.email}</b><p>{t("Medizinischer Editor", "Medical editor")}</p></div><button className="outline" disabled={busy} onClick={logout}><LogOut size={16} aria-hidden="true" />{t("Abmelden", "Sign out")}</button></div></div>
     </aside>
-    <div className="content api-content"><header className="api-page-header"><div><p className="eyebrow">{t("HABITAT / EXPERTENBEREICH", "HABITAT / EXPERT WORKSPACE")}</p><h1>{tab === "rules" ? t("Regelverwaltung", "Rule management") : t("Simulation", "Simulation")}</h1><p className="api-page-description">{tab === "rules" ? t("Medizinische Regeln gestalten, prüfen und gezielt veröffentlichen.", "Design, review, and publish personalized health rules.") : t("Umweltszenarien prüfen, bevor Regeln für Patienten aktiv werden.", "Explore environmental scenarios before rules reach patients.")}</p></div><button className="outline" disabled={busy || loading} onClick={() => void run(refresh)}><RefreshCw size={16} className={busy || loading ? "api-spinning" : ""} aria-hidden="true" />{t("Aktualisieren", "Refresh")}</button></header>
+    <div className="content api-content"><header className="api-page-header"><div><p className="eyebrow">HABITAT / LOGIC STUDIO</p><h1>{tab === "rules" ? t("Regelverwaltung", "Rule management") : t("Simulation", "Simulation")}</h1><p className="api-page-description">{tab === "rules" ? t("Medizinische Regeln gestalten, prüfen und gezielt veröffentlichen.", "Design, review, and publish personalized health rules.") : t("Umweltszenarien prüfen, bevor Regeln für Patienten aktiv werden.", "Explore environmental scenarios before rules reach patients.")}</p></div><button className="outline" disabled={busy || loading} onClick={() => void run(refresh)}><RefreshCw size={16} className={busy || loading ? "api-spinning" : ""} aria-hidden="true" />{t("Aktualisieren", "Refresh")}</button></header>
       {error && <Notice error>{renderMessage(error, t)}</Notice>}{notice && <Notice>{renderMessage(notice, t)}</Notice>}
       {loading ? <p role="status">{t("Katalog und Regeln werden geladen …", "Loading catalog and rules …")}</p> : !catalog || !displayCatalog ? <Notice error>{t("Katalog nicht verfügbar. Über „Aktualisieren“ erneut laden; keine lokalen Ersatzdaten.", "Catalog unavailable. Use ‘Refresh’ to try again; no local fallback data is used.")}</Notice> : <>
         <div hidden={tab !== "rules"}>
