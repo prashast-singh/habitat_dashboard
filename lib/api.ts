@@ -34,6 +34,7 @@ export interface EnvironmentSnapshot {
   airTimestamp: string | null;
   pollenTimestamp: string | null;
   uvTimestamp: string | null;
+  weatherCondition: string | null;
   uvIndex: number | null;
   uvLevel: "LOW" | "MODERATE" | "HIGH" | "VERY_HIGH" | "EXTREME" | null;
   weatherRating: "GOOD" | "MODERATE" | "BAD" | "UNKNOWN";
@@ -44,6 +45,20 @@ export interface EnvironmentResponse {
   lon: number;
   current: EnvironmentSnapshot;
   forecast: EnvironmentSnapshot[];
+}
+export interface HistoricalWeatherPoint {
+  timestamp: string;
+  temperature: number | null;
+  humidity: number | null;
+  pressure: number | null;
+  weatherCode: number | null;
+  weatherCondition: string | null;
+}
+export interface HistoricalWeatherResponse {
+  lat: number;
+  lon: number;
+  days: 3;
+  hourly: HistoricalWeatherPoint[];
 }
 export class ApiError extends Error {
   constructor(message: string, public status: number, public details?: unknown) { super(message); this.name = "ApiError"; }
